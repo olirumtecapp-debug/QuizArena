@@ -413,6 +413,8 @@ class QuizGame {
 
     window.ui.renderResults({
       mode: this.mode,
+      currentChapter: this.currentChapter,
+      currentLevel: this.currentLevel,
       score: this.score,
       correctCount: this.correctCount,
       totalQuestions: total,
@@ -422,6 +424,36 @@ class QuizGame {
       stars: stars,
       leveledUp: leveledUp
     });
+  }
+
+  nextCampaignLevel() {
+    let nextChap = this.currentChapter;
+    let nextLvl = this.currentLevel + 1;
+
+    if (nextLvl > 5) {
+      nextChap++;
+      nextLvl = 1;
+    }
+
+    if (nextChap > 8) {
+      window.ui.showToast('🏆 Parabéns! Você concluiu todos os 8 Capítulos da Campanha!', '#F59E0B');
+      window.ui.switchScreen('campaign');
+      return;
+    }
+
+    this.startCampaignMatch(nextChap, nextLvl);
+  }
+
+  retryMatch() {
+    if (this.mode === 'campaign') {
+      this.startCampaignMatch(this.currentChapter, this.currentLevel);
+    } else {
+      this.startQuickMatch(this.currentCategory, this.rewardMultiplier);
+    }
+  }
+
+  playAgain() {
+    this.retryMatch();
   }
 }
 

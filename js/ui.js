@@ -402,6 +402,78 @@ class UIManager {
     if (coinsEl) coinsEl.innerText = `+${results.earnedCoins} Moedas`;
     if (xpEl) xpEl.innerText = `+${results.earnedXp} XP`;
 
+    // Dynamic Action Buttons (Continuar Jogando vs Próxima Fase vs Repetir)
+    const actionsContainer = document.querySelector('.results-actions');
+    if (actionsContainer) {
+      actionsContainer.innerHTML = '';
+
+      if (results.mode === 'campaign') {
+        const isVictory = results.accuracy >= 60;
+        
+        if (isVictory) {
+          // Primary: Continuar Jogando / Próxima Fase
+          const continueBtn = document.createElement('button');
+          continueBtn.className = 'btn-3d btn-giant btn-success';
+          continueBtn.innerHTML = '▶️ CONTINUAR JOGANDO (PRÓXIMA FASE)';
+          continueBtn.onclick = () => {
+            window.soundEngine.playPop();
+            window.quizGame.nextCampaignLevel();
+          };
+          actionsContainer.appendChild(continueBtn);
+
+          // Secondary: Jogar Novamente (Repetir para 3 estrelas)
+          const retryBtn = document.createElement('button');
+          retryBtn.className = 'btn-3d btn-warning';
+          retryBtn.innerHTML = '🔄 REPETIR ESTA FASE';
+          retryBtn.onclick = () => {
+            window.soundEngine.playPop();
+            window.quizGame.retryMatch();
+          };
+          actionsContainer.appendChild(retryBtn);
+
+        } else {
+          // Primary: Continuar Jogando / Tentar Novamente
+          const continueBtn = document.createElement('button');
+          continueBtn.className = 'btn-3d btn-giant btn-success';
+          continueBtn.innerHTML = '▶️ CONTINUAR JOGANDO (TENTAR DE NOVO)';
+          continueBtn.onclick = () => {
+            window.soundEngine.playPop();
+            window.quizGame.retryMatch();
+          };
+          actionsContainer.appendChild(continueBtn);
+        }
+
+        const mapBtn = document.createElement('button');
+        mapBtn.className = 'btn-3d btn-primary';
+        mapBtn.innerHTML = '🗺️ MAPA DA CAMPANHA';
+        mapBtn.onclick = () => {
+          window.soundEngine.playClick();
+          this.switchScreen('campaign');
+        };
+        actionsContainer.appendChild(mapBtn);
+
+      } else {
+        // Quick Quiz / Wheel Mode
+        const continueBtn = document.createElement('button');
+        continueBtn.className = 'btn-3d btn-giant btn-success';
+        continueBtn.innerHTML = '▶️ CONTINUAR JOGANDO';
+        continueBtn.onclick = () => {
+          window.soundEngine.playPop();
+          window.quizGame.playAgain();
+        };
+        actionsContainer.appendChild(continueBtn);
+
+        const menuBtn = document.createElement('button');
+        menuBtn.className = 'btn-3d btn-primary';
+        menuBtn.innerHTML = '🏠 MENU PRINCIPAL';
+        menuBtn.onclick = () => {
+          window.soundEngine.playClick();
+          this.switchScreen('menu');
+        };
+        actionsContainer.appendChild(menuBtn);
+      }
+    }
+
     // Trigger Level Up Modal if leveled up
     if (results.leveledUp) {
       setTimeout(() => {
