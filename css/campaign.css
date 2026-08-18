@@ -1,0 +1,221 @@
+/* ==========================================================================
+   QUIZ ARENA - Responsive Campaign Map & Path Styles
+   ========================================================================== */
+
+.campaign-screen-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: 4px;
+}
+
+.campaign-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 8px clamp(8px, 2.5vw, 14px);
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.chapter-selector {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 2vw, 8px);
+}
+
+.chapter-nav-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #FFF;
+  width: clamp(26px, 7vw, 30px);
+  height: clamp(26px, 7vw, 30px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: clamp(10px, 3vw, 12px);
+}
+
+.chapter-nav-btn:active {
+  transform: scale(0.9);
+}
+
+.chapter-info h3 {
+  font-size: clamp(12px, 3.5vw, 15px);
+  font-weight: 800;
+  max-width: clamp(110px, 32vw, 160px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chapter-info span {
+  font-size: clamp(9.5px, 2.8vw, 11px);
+  color: var(--text-muted);
+}
+
+.total-stars-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #FBBF24;
+  padding: 4px clamp(6px, 2vw, 10px);
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  font-size: clamp(11px, 3.2vw, 13px);
+  white-space: nowrap;
+}
+
+/* Scrollable Campaign Path */
+.campaign-map-scroll {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+  padding: 16px 10px 30px 10px;
+  display: flex;
+  flex-direction: column-reverse; /* Progression climbs upwards */
+  align-items: center;
+  gap: clamp(20px, 4vh, 32px);
+}
+
+.campaign-map-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Level Node */
+.level-node-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  z-index: 5;
+}
+
+.level-node-wrap:active {
+  transform: scale(0.92);
+}
+
+.level-node-wrap.shift-left {
+  align-self: flex-start;
+  margin-left: clamp(20px, 8vw, 45px);
+}
+
+.level-node-wrap.shift-right {
+  align-self: flex-end;
+  margin-right: clamp(20px, 8vw, 45px);
+}
+
+.level-node-wrap.center {
+  align-self: center;
+}
+
+.level-node {
+  width: clamp(52px, 14vw, 64px);
+  height: clamp(52px, 14vw, 64px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(18px, 5vw, 22px);
+  font-weight: 900;
+  color: #FFF;
+  position: relative;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4), 0 10px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+/* Node States */
+.level-node.unlocked {
+  background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+  border: 3px solid #6EE7B7;
+  box-shadow: 0 8px 0 #047857, 0 10px 20px rgba(16, 185, 129, 0.4);
+}
+
+.level-node.current {
+  background: linear-gradient(180deg, #FDE68A 0%, #F59E0B 100%);
+  border: 3px solid #FEF08A;
+  color: #78350F;
+  box-shadow: 0 8px 0 #B45309, 0 0 25px rgba(245, 158, 11, 0.7);
+  animation: currentPulse 1.5s infinite alternate;
+}
+
+@keyframes currentPulse {
+  from { transform: scale(1); box-shadow: 0 8px 0 #B45309, 0 0 15px rgba(245, 158, 11, 0.5); }
+  to { transform: scale(1.1); box-shadow: 0 8px 0 #B45309, 0 0 30px rgba(245, 158, 11, 0.9); }
+}
+
+.level-node.locked {
+  background: #334155;
+  border: 3px solid #475569;
+  color: #64748B;
+  box-shadow: 0 6px 0 #1E293B;
+  filter: grayscale(0.8);
+}
+
+/* Node Stars */
+.node-stars {
+  display: flex;
+  gap: 2px;
+  margin-top: 3px;
+}
+
+.node-star {
+  font-size: clamp(11px, 3vw, 13px);
+  filter: grayscale(1) opacity(0.35);
+}
+
+.node-star.active {
+  filter: grayscale(0) opacity(1) drop-shadow(0 2px 4px rgba(245, 158, 11, 0.6));
+}
+
+/* Milestone Chest along the path */
+.campaign-chest-node {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(59, 130, 246, 0.25));
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  padding: clamp(8px, 2.5vw, 12px) clamp(12px, 3vw, 18px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  margin: 6px 0;
+  transition: transform 0.15s ease;
+  width: min(280px, 80%);
+}
+
+.campaign-chest-node:active {
+  transform: scale(0.96);
+}
+
+.campaign-chest-icon {
+  font-size: clamp(26px, 7vw, 36px);
+  animation: chestBounce 2s infinite ease-in-out;
+}
+
+@keyframes chestBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.campaign-chest-info h4 {
+  font-size: clamp(12px, 3.2vw, 14px);
+  font-weight: 800;
+  color: #FFF;
+}
+
+.campaign-chest-info span {
+  font-size: clamp(9.5px, 2.6vw, 11px);
+  color: var(--yellow);
+  font-weight: 700;
+}

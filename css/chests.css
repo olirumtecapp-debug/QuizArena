@@ -1,0 +1,581 @@
+/* ==========================================================================
+   QUIZ ARENA - Multi-Device Universal Responsive Chests, Missions, Ranking, Calendar & Profile
+   ========================================================================== */
+
+/* ==========================================================================
+   CHESTS SCREEN & UNBOXING MODAL
+   ========================================================================== */
+.chests-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(10px, 1.8vw, 18px);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .chests-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.chest-card {
+  background: var(--bg-surface);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: clamp(14px, 2vw, 24px) clamp(10px, 1.5vw, 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  position: relative;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.chest-card:hover {
+  background: var(--bg-surface-elevated);
+  transform: translateY(-3px);
+}
+
+.chest-card.common { border-color: #60A5FA; }
+.chest-card.rare { border-color: #A78BFA; }
+.chest-card.epic { border-color: #F59E0B; }
+.chest-card.legendary { border-color: #EF4444; }
+
+.chest-icon-3d {
+  font-size: clamp(44px, 5vw, 68px);
+  margin: 6px 0;
+  transition: transform 0.2s ease;
+}
+
+.chest-card:hover .chest-icon-3d {
+  transform: scale(1.12) rotate(5deg);
+}
+
+.chest-type-name {
+  font-size: clamp(14px, 1.5vw, 17px);
+  font-weight: 800;
+  color: #FFF;
+}
+
+.chest-contents-desc {
+  font-size: clamp(11px, 1.2vw, 13px);
+  color: var(--text-muted);
+  margin: 4px 0 12px 0;
+  min-height: 28px;
+  line-height: 1.3;
+}
+
+.chest-count-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: clamp(10px, 1.1vw, 12px);
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+/* Unboxing Ceremony Modal */
+.unboxing-modal-dialog {
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(340px, 50vh, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(18px, 3vw, 28px);
+  max-width: 550px;
+}
+
+.unboxing-rays {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(245, 158, 11, 0.2) 30deg, transparent 60deg, rgba(245, 158, 11, 0.2) 90deg, transparent 120deg, rgba(245, 158, 11, 0.2) 150deg, transparent 180deg, rgba(245, 158, 11, 0.2) 210deg, transparent 240deg, rgba(245, 158, 11, 0.2) 270deg, transparent 300deg, rgba(245, 158, 11, 0.2) 330deg, transparent 360deg);
+  animation: rotateSlow 8s linear infinite;
+  pointer-events: none;
+}
+
+.unboxing-chest-anim {
+  font-size: clamp(70px, 10vw, 100px);
+  margin: 12px 0;
+  cursor: pointer;
+}
+
+.unboxing-chest-anim.shake {
+  animation: chestRumble 0.5s ease infinite;
+}
+
+@keyframes chestRumble {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.05) rotate(-6deg); }
+  75% { transform: scale(1.05) rotate(6deg); }
+}
+
+.loot-cards-container {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.loot-card {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1.5px solid #F59E0B;
+  border-radius: var(--radius-md);
+  padding: clamp(10px, 1.5vw, 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: clamp(75px, 10vw, 100px);
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+  animation: lootCardPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes lootCardPop {
+  from { transform: scale(0.3) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.loot-icon {
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.loot-text {
+  font-size: clamp(12px, 1.4vw, 15px);
+  font-weight: 800;
+  color: #FFF;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   DAILY REWARD CALENDAR (7 COLS ON DESKTOP)
+   ========================================================================== */
+.calendar-wrap-box {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  gap: 20px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 1.5vw, 14px);
+  width: 100%;
+  margin: 14px 0;
+}
+
+@media (min-width: 768px) {
+  .calendar-grid {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .calendar-day-card.day-7 {
+    grid-column: span 1 !important;
+  }
+}
+
+.calendar-day-card {
+  background: var(--bg-surface);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: clamp(8px, 1.5vw, 16px) 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.calendar-day-card:hover {
+  transform: translateY(-2px);
+}
+
+.calendar-day-card.day-7 {
+  grid-column: span 3;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(239, 68, 68, 0.25));
+  border-color: #F59E0B;
+}
+
+.calendar-day-card.claimed {
+  opacity: 0.5;
+  filter: grayscale(0.8);
+}
+
+.calendar-day-card.claimed::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 900;
+  color: #10B981;
+}
+
+.calendar-day-card.current {
+  border-color: #10B981;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+  animation: pulseCard 1.5s infinite alternate;
+}
+
+@keyframes pulseCard {
+  from { transform: scale(1); }
+  to { transform: scale(1.03); }
+}
+
+.day-title {
+  font-size: clamp(10px, 1.1vw, 12px);
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.day-reward-icon {
+  font-size: clamp(24px, 3vw, 36px);
+  margin: 4px 0;
+}
+
+.day-reward-val {
+  font-size: clamp(11px, 1.2vw, 13px);
+  font-weight: 800;
+  color: #FFF;
+}
+
+/* ==========================================================================
+   MISSIONS SCREEN (2 COLS ON DESKTOP)
+   ========================================================================== */
+.missions-wrap-box {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.missions-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.5vw, 14px);
+  width: 100%;
+  overflow-y: auto;
+}
+
+@media (min-width: 768px) {
+  .missions-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+.mission-card {
+  background: var(--bg-surface);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: clamp(12px, 1.8vw, 18px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.mission-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mission-text {
+  font-size: clamp(13px, 1.3vw, 15px);
+  font-weight: 800;
+  color: #FFF;
+  line-height: 1.3;
+}
+
+.mission-reward-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(11px, 1.2vw, 13px);
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.mission-progress-bar {
+  width: 100%;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.mission-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3B82F6, #60A5FA);
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+/* ==========================================================================
+   RANKING SCREEN (WEEKLY LEADERBOARD)
+   ========================================================================== */
+.ranking-wrap-box {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.podium-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 20px);
+  margin: 10px 0 20px 0;
+  padding: 10px 0;
+}
+
+.podium-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.podium-avatar {
+  font-size: clamp(28px, 4vw, 44px);
+  position: relative;
+}
+
+.podium-crown {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(16px, 2.5vw, 24px);
+}
+
+.podium-name {
+  font-size: clamp(11px, 1.3vw, 14px);
+  font-weight: 800;
+  color: #FFF;
+  margin: 4px 0 2px 0;
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.podium-score {
+  font-size: clamp(10px, 1.2vw, 13px);
+  font-weight: 700;
+  color: var(--yellow);
+  margin-bottom: 4px;
+}
+
+.podium-block {
+  width: clamp(70px, 10vw, 110px);
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 900;
+  color: #FFF;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3);
+}
+
+.podium-step.rank-1 .podium-block {
+  height: clamp(70px, 12vh, 100px);
+  background: linear-gradient(180deg, #FDE68A 0%, #F59E0B 100%);
+  color: #78350F;
+}
+
+.podium-step.rank-2 .podium-block {
+  height: clamp(52px, 9vh, 75px);
+  background: linear-gradient(180deg, #E2E8F0 0%, #94A3B8 100%);
+  color: #1E293B;
+}
+
+.podium-step.rank-3 .podium-block {
+  height: clamp(40px, 7vh, 55px);
+  background: linear-gradient(180deg, #FED7AA 0%, #EA580C 100%);
+  color: #7C2D12;
+}
+
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  overflow-y: auto;
+}
+
+.ranking-item {
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  padding: 10px clamp(12px, 1.8vw, 18px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ranking-item.is-me {
+  border-color: #10B981;
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.ranking-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ranking-pos {
+  font-size: clamp(13px, 1.4vw, 16px);
+  font-weight: 900;
+  width: 24px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   PROFILE & STATS SCREEN (4 COLS ON DESKTOP)
+   ========================================================================== */
+.profile-wrap-box {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.profile-card-hero {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(59, 130, 246, 0.3));
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px, 2.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.profile-avatar-large {
+  width: clamp(70px, 8vw, 96px);
+  height: clamp(70px, 8vw, 96px);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(38px, 4.5vw, 54px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  margin-bottom: 8px;
+}
+
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(8px, 1.5vw, 16px);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .profile-stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.profile-stat-box {
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: clamp(12px, 1.5vw, 18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-stat-box .stat-number {
+  font-size: clamp(18px, 2.2vw, 26px);
+  font-weight: 900;
+  color: #FFF;
+}
+
+.profile-stat-box .stat-title {
+  font-size: clamp(11px, 1.2vw, 13px);
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   SETTINGS SCREEN
+   ========================================================================== */
+.settings-wrap-box {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.5vw, 14px);
+  width: 100%;
+}
+
+.settings-item {
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: clamp(12px, 1.8vw, 18px) clamp(14px, 2vw, 20px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 50px;
+  height: 28px;
+  background: #334155;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.toggle-switch.on {
+  background: #10B981;
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  background: #FFF;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-switch.on .toggle-knob {
+  transform: translateX(22px);
+}

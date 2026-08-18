@@ -1,0 +1,200 @@
+/* ==========================================================================
+   QUIZ ARENA - Responsive Lucky Category Wheel Styles (PC, Tablet & Mobile)
+   ========================================================================== */
+
+.wheel-screen-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100%;
+  padding: 8px 0;
+  gap: clamp(10px, 2vh, 20px);
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .wheel-screen-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 20px 0;
+  }
+
+  .wheel-left-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wheel-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+  }
+}
+
+.wheel-header {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .wheel-header {
+    text-align: left;
+  }
+}
+
+.wheel-header h2 {
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 900;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBBF24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+}
+
+.wheel-header p {
+  font-size: clamp(12px, 1.4vw, 15px);
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Wheel Canvas Area */
+.wheel-container {
+  position: relative;
+  width: min(340px, 75vw, 42vh);
+  height: min(340px, 75vw, 42vh);
+  margin: 8px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wheel-outer-ring {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #F59E0B 0deg, #EF4444 60deg, #8B5CF6 120deg,
+    #3B82F6 180deg, #10B981 240deg, #F59E0B 360deg
+  );
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.4), inset 0 0 10px rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+.wheel-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+  display: block;
+}
+
+/* Pointer Flapper */
+.wheel-pointer {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(28px, 4vw, 36px);
+  height: clamp(32px, 4.5vw, 42px);
+  z-index: 10;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+  transition: transform 0.08s ease;
+  font-size: clamp(22px, 3vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheel-pointer.ticking {
+  transform: translateX(-50%) rotate(-18deg);
+}
+
+/* Center Hub */
+.wheel-center-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(52px, 6vw, 68px);
+  height: clamp(52px, 6vw, 68px);
+  background: radial-gradient(circle, #FEF08A 0%, #F59E0B 70%, #B45309 100%);
+  border: 4px solid #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(22px, 2.5vw, 28px);
+  z-index: 5;
+  cursor: pointer;
+}
+
+.wheel-center-hub:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Category Selected Showcase */
+.selected-category-card {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: clamp(12px, 1.8vw, 20px);
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 18px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  flex-shrink: 0;
+}
+
+.selected-category-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.selected-cat-icon {
+  font-size: clamp(30px, 4vw, 44px);
+  width: clamp(48px, 6vw, 64px);
+  height: clamp(48px, 6vw, 64px);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.selected-cat-info h3 {
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 800;
+}
+
+.selected-cat-info p {
+  font-size: clamp(12px, 1.3vw, 14px);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.wheel-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}

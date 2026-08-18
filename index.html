@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Quiz Arena — Jogo de Perguntas e Respostas</title>
+  <meta name="description" content="Quiz Arena é um jogo casual de quiz com roleta da sorte, campanha épica, power-ups e recompensas diárias.">
+  
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700;800;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/wheel.css">
+  <link rel="stylesheet" href="css/campaign.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/chests.css">
+</head>
+<body>
+
+  <!-- Background Particle & Confetti Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Universal Responsive App Container -->
+  <div class="app-container" id="app">
+    
+    <!-- Topbar HUD -->
+    <header class="topbar-hud">
+      <div class="hud-inner">
+        <div class="profile-pill" title="Ver Perfil">
+          <div class="avatar-mini" id="hud-avatar">
+            🦊
+            <span class="level-badge" id="hud-level">1</span>
+          </div>
+          <div class="profile-info">
+            <span class="player-name-text" id="hud-player-name">Jogador</span>
+            <div class="xp-bar-wrap">
+              <div class="xp-bar-fill" id="hud-xp-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-resources">
+          <button class="btn-support-pill" id="btn-hud-support" title="Apoiar o Desenvolvedor">
+            <span class="heart-beat-icon">💖</span> <span>Apoiar</span>
+          </button>
+
+          <div class="resource-badge coins" id="hud-coins-badge" title="Suas Moedas (Clique para abrir a Loja)">
+            <span class="icon-inline" id="hud-coin-icon"></span>
+            <span id="hud-coins">450</span>
+            <div class="btn-add-resource">+</div>
+          </div>
+
+          <div class="resource-badge energy" id="hud-energy-badge" title="Energia / Vidas (Clique para recarregar)">
+            <span class="icon-inline" id="hud-energy-icon"></span>
+            <span id="hud-energy">5/5</span>
+            <div class="btn-add-resource">+</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Screen Router Wrapper -->
+    <main class="screen-wrapper">
+
+      <!-- 1. MAIN MENU SCREEN -->
+      <section class="screen active" id="screen-menu">
+        <div class="main-menu-content">
+          
+          <div class="menu-left-col">
+            <div class="logo-header">
+              <span class="logo-badge">TEMPORADA 1</span>
+              <h1 class="game-title">QUIZ ARENA</h1>
+              <p class="game-subtitle">Desafie sua mente & Conquiste a glória!</p>
+            </div>
+
+            <!-- Hero Banner -->
+            <div class="hero-banner-card" id="hero-banner">
+              <div class="hero-text">
+                <h3>Roleta da Sorte 🎡</h3>
+                <p>Gire a roleta e ganhe até 2x moedas na partida!</p>
+              </div>
+              <div class="icon-badge-lg" id="hero-trophy-icon"></div>
+            </div>
+
+            <!-- Giant Hero Play CTA -->
+            <div class="play-cta-wrapper">
+              <button class="btn-3d btn-play-hero" id="btn-play-hero">
+                ⚡ JOGAR AGORA
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-right-col">
+            <!-- Quick Action Grid -->
+            <div class="menu-grid">
+              <div class="menu-card" id="menu-btn-campaign">
+                <div class="menu-card-icon" style="background: rgba(16, 185, 129, 0.15); color: #34D399;">🗺️</div>
+                <div class="menu-card-info">
+                  <h4>Campanha</h4>
+                  <span>8 Capítulos</span>
+                </div>
+              </div>
+
+              <div class="menu-card" id="menu-btn-wheel">
+                <div class="menu-card-icon" style="background: rgba(245, 158, 11, 0.15); color: #FBBF24;">🎡</div>
+                <div class="menu-card-info">
+                  <h4>Roleta</h4>
+                  <span>Giro Grátis</span>
+                </div>
+              </div>
+
+              <div class="menu-card" id="menu-btn-missions">
+                <div class="badge-dot" id="badge-missions" style="display:none;"></div>
+                <div class="menu-card-icon" style="background: rgba(59, 130, 246, 0.15); color: #60A5FA;">🎯</div>
+                <div class="menu-card-info">
+                  <h4>Missões</h4>
+                  <span>Recompensas</span>
+                </div>
+              </div>
+
+              <div class="menu-card" id="menu-btn-chests">
+                <div class="badge-dot" id="badge-chests" style="display:none;"></div>
+                <div class="menu-card-icon" style="background: rgba(139, 92, 246, 0.15); color: #A78BFA;">🎁</div>
+                <div class="menu-card-info">
+                  <h4>Baús</h4>
+                  <span>Prêmios Épicos</span>
+                </div>
+              </div>
+
+              <div class="menu-card" id="menu-btn-calendar">
+                <div class="menu-card-icon" style="background: rgba(236, 72, 153, 0.15); color: #F472B6;">📅</div>
+                <div class="menu-card-info">
+                  <h4>Bônus Diário</h4>
+                  <span>7 Dias de Loot</span>
+                </div>
+              </div>
+
+              <div class="menu-card" id="menu-btn-shop">
+                <div class="menu-card-icon" style="background: rgba(249, 115, 22, 0.15); color: #FB923C;">🛒</div>
+                <div class="menu-card-info">
+                  <h4>Loja</h4>
+                  <span>Power-ups & Skins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. LUCKY WHEEL SCREEN -->
+      <section class="screen" id="screen-wheel">
+        <div class="wheel-screen-wrap">
+          
+          <div class="wheel-left-col">
+            <div class="wheel-container">
+              <div class="wheel-outer-ring"></div>
+              <canvas id="wheel-canvas" class="wheel-canvas" width="320" height="320"></canvas>
+              <div class="wheel-pointer" id="wheel-pointer">🔻</div>
+              <div class="wheel-center-hub" id="wheel-center-hub" title="Girar!">🎯</div>
+            </div>
+          </div>
+
+          <div class="wheel-right-col">
+            <div class="wheel-header">
+              <h2>ROLETA DA SORTE</h2>
+              <p>Gire para sortear a categoria e multiplicadores!</p>
+            </div>
+
+            <!-- Selected Category Showcase -->
+            <div class="selected-category-card" id="selected-cat-card">
+              <div class="selected-cat-icon" id="sel-cat-icon">🔬</div>
+              <div class="selected-cat-info">
+                <h3 id="sel-cat-title">Ciência</h3>
+                <p id="sel-cat-desc">Prepare-se para responder sobre o universo!</p>
+              </div>
+            </div>
+
+            <div class="wheel-actions">
+              <button class="btn-3d btn-giant btn-warning" id="btn-spin-wheel">
+                🎡 GIRAR ROLETA
+              </button>
+              <button class="btn-3d btn-giant btn-success" id="btn-play-wheel-match" style="display:none;">
+                ▶️ INICIAR PARTIDA
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. GAMEPLAY SCREEN -->
+      <section class="screen" id="screen-game">
+        <div class="game-inner-wrap">
+          <div>
+            <div class="game-header">
+              <div class="game-category-badge" id="game-cat-badge">
+                <span>🔬</span> <span>Ciência</span>
+              </div>
+              <div class="game-progress-indicator" id="game-progress-num">1/5</div>
+            </div>
+
+            <!-- Combo Streak Banner -->
+            <div class="combo-banner" id="combo-banner">
+              🔥 COMBO x2! Multiplicador ativado!
+            </div>
+
+            <!-- Dynamic Circular Countdown Timer -->
+            <div class="timer-container">
+              <div class="timer-circle-wrap" id="timer-wrap">
+                <svg class="timer-svg" viewBox="0 0 80 80">
+                  <circle class="timer-bg-circle" cx="40" cy="40" r="35" />
+                  <circle class="timer-bar-circle" id="timer-bar-circle" cx="40" cy="40" r="35" />
+                </svg>
+                <span class="timer-value" id="timer-num">15</span>
+              </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-card">
+              <div class="question-text" id="question-text">
+                Carregando pergunta...
+              </div>
+            </div>
+          </div>
+
+          <!-- Answer Options Cards (2x2 on Desktop/Tablet, 1-col on Mobile) -->
+          <div class="answers-grid" id="answers-grid">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Power-ups Dock -->
+          <div class="powerups-dock">
+            <div class="powerup-btn" id="btn-pu-time" title="+10 Segundos">
+              <span class="powerup-badge" id="badge-pu-time">3</span>
+              <span class="powerup-icon">⏳</span>
+            </div>
+            <div class="powerup-btn" id="btn-pu-fifty" title="50/50: Elimina 2 erradas">
+              <span class="powerup-badge" id="badge-pu-fifty">2</span>
+              <span class="powerup-icon">🎯</span>
+            </div>
+            <div class="powerup-btn" id="btn-pu-freeze" title="Congelar Tempo por 6s">
+              <span class="powerup-badge" id="badge-pu-freeze">2</span>
+              <span class="powerup-icon">❄️</span>
+            </div>
+            <div class="powerup-btn" id="btn-pu-swap" title="Trocar de Pergunta">
+              <span class="powerup-badge" id="badge-pu-swap">2</span>
+              <span class="powerup-icon">🔄</span>
+            </div>
+            <div class="powerup-btn" id="btn-pu-shield" title="Segunda Chance">
+              <span class="powerup-badge" id="badge-pu-shield">1</span>
+              <span class="powerup-icon">🛡️</span>
+            </div>
+            <div class="powerup-btn" id="btn-pu-hint" title="Dica Especial">
+              <span class="powerup-badge" id="badge-pu-hint">3</span>
+              <span class="powerup-icon">💡</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. RESULTS SCREEN -->
+      <section class="screen" id="screen-results">
+        <div class="results-screen-wrap">
+          <h2 class="victory-title" id="results-title">🎉 VITÓRIA!</h2>
+
+          <!-- Stars Conquered -->
+          <div class="stars-row">
+            <span class="result-star" id="star-1">⭐</span>
+            <span class="result-star" id="star-2">⭐</span>
+            <span class="result-star" id="star-3">⭐</span>
+          </div>
+
+          <!-- Summary Stats Card -->
+          <div class="results-stats-card">
+            <div class="stat-row">
+              <span class="stat-label">Pontuação Total:</span>
+              <span class="stat-val" id="res-score">850</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Perguntas Corretas:</span>
+              <span class="stat-val" id="res-correct">4/5</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Precisão:</span>
+              <span class="stat-val" id="res-acc">80%</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Moedas Ganhas:</span>
+              <span class="stat-val coins" id="res-coins">+125 Moedas</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Experiência Ganha:</span>
+              <span class="stat-val xp" id="res-xp">+80 XP</span>
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button class="btn-3d btn-giant btn-success" id="btn-play-again">
+              🔄 JOGAR NOVAMENTE
+            </button>
+            <button class="btn-3d btn-giant btn-primary" id="btn-results-menu">
+              🏠 MENU PRINCIPAL
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CAMPAIGN MAP SCREEN -->
+      <section class="screen" id="screen-campaign">
+        <div class="campaign-screen-wrap">
+          <div class="campaign-top-bar" style="max-width:800px; margin: 0 auto 8px auto; width:100%;">
+            <div class="chapter-selector">
+              <button class="chapter-nav-btn" id="btn-prev-chapter">◀</button>
+              <div class="chapter-info">
+                <h3 id="chapter-title-text">Começando</h3>
+                <span id="chapter-num-text">Capítulo 1 de 8</span>
+              </div>
+              <button class="chapter-nav-btn" id="btn-next-chapter">▶</button>
+            </div>
+            <div class="total-stars-badge" id="campaign-total-stars">⭐ 0</div>
+          </div>
+
+          <div class="campaign-map-scroll" id="campaign-map-scroll" style="max-width:800px; margin: 0 auto; width:100%;">
+            <!-- Rendered dynamically (Progression climbs up) -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SHOP SCREEN -->
+      <section class="screen" id="screen-shop">
+        <div class="shop-screen-wrap">
+          <div class="shop-tabs">
+            <button class="shop-tab-btn active" data-tab="powerups">Power-ups</button>
+            <button class="shop-tab-btn" data-tab="cosmetics">Avatares</button>
+            <button class="shop-tab-btn" data-tab="packs">Pacotes</button>
+          </div>
+
+          <div class="shop-items-grid" id="shop-items-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. MISSIONS SCREEN -->
+      <section class="screen" id="screen-missions">
+        <div class="missions-wrap-box">
+          <h2 style="font-size:clamp(20px,2.2vw,28px); font-weight:900; margin-bottom:14px;">🎯 MISSÕES & RECOMPENSAS</h2>
+          <div class="missions-list" id="missions-list">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. DAILY REWARD CALENDAR -->
+      <section class="screen" id="screen-calendar">
+        <div class="calendar-wrap-box">
+          <div>
+            <h2 style="font-size:clamp(20px,2.2vw,28px); font-weight:900; text-align:center;">📅 BÔNUS DIÁRIO</h2>
+            <p style="font-size:clamp(12px,1.3vw,15px); color:var(--text-muted); text-align:center; margin-top:4px;">Faça login todos os dias para desbloquear o Baú Lendário no Dia 7!</p>
+            <div class="calendar-grid" id="calendar-grid">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+          <button class="btn-3d btn-giant btn-success" id="btn-claim-daily" style="max-width:600px; margin: 0 auto; width:100%;">
+            🎁 RESGATAR RECOMPENSA DE HOJE
+          </button>
+        </div>
+      </section>
+
+      <!-- 9. CHESTS SCREEN -->
+      <section class="screen" id="screen-chests">
+        <div style="max-width:1100px; margin:0 auto; width:100%;">
+          <h2 style="font-size:clamp(20px,2.2vw,28px); font-weight:900; margin-bottom:4px;">🎁 BAÚS DE RECOMPENSAS</h2>
+          <p style="font-size:clamp(12px,1.3vw,15px); color:var(--text-muted); margin-bottom:14px;">Abra baús para ganhar moedas, power-ups e itens raros!</p>
+          <div class="chests-grid" id="chests-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. RANKING SCREEN -->
+      <section class="screen" id="screen-ranking">
+        <div class="ranking-wrap-box">
+          <h2 style="font-size:clamp(20px,2.2vw,28px); font-weight:900; text-align:center;">🏆 RANKING SEMANAL</h2>
+          <p style="font-size:clamp(12px,1.3vw,15px); color:var(--text-muted); text-align:center; margin-bottom:12px;">Os maiores gênios da temporada!</p>
+
+          <!-- Podium Top 3 -->
+          <div class="podium-container">
+            <!-- Rank 2 -->
+            <div class="podium-step rank-2">
+              <div class="podium-avatar" id="podium-2-av">🦁</div>
+              <div class="podium-name" id="podium-2-name">Jogador 2</div>
+              <div class="podium-score" id="podium-2-score">2890 pts</div>
+              <div class="podium-block">2º</div>
+            </div>
+            <!-- Rank 1 -->
+            <div class="podium-step rank-1">
+              <div class="podium-crown">👑</div>
+              <div class="podium-avatar" id="podium-1-av">🧙‍♀️</div>
+              <div class="podium-name" id="podium-1-name">Dr. Sofia</div>
+              <div class="podium-score" id="podium-1-score">3420 pts</div>
+              <div class="podium-block">1º</div>
+            </div>
+            <!-- Rank 3 -->
+            <div class="podium-step rank-3">
+              <div class="podium-avatar" id="podium-3-av">🦊</div>
+              <div class="podium-name" id="podium-3-name">Jogador 3</div>
+              <div class="podium-score" id="podium-3-score">2150 pts</div>
+              <div class="podium-block">3º</div>
+            </div>
+          </div>
+
+          <div class="ranking-list" id="ranking-list">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. PROFILE SCREEN -->
+      <section class="screen" id="screen-profile">
+        <div class="profile-wrap-box">
+          <div class="profile-card-hero">
+            <div class="profile-avatar-large" id="profile-avatar-large">🦊</div>
+            <h2 style="font-size:clamp(20px,2.4vw,26px); font-weight:900;" id="profile-name-val">Jogador Campeão</h2>
+            <span style="font-size:clamp(13px,1.4vw,16px); color:var(--yellow);" id="profile-lvl-val">Nível 1 — Mestre do Saber</span>
+          </div>
+
+          <h3 style="font-size:clamp(16px,1.8vw,20px); font-weight:800; margin-bottom:12px;">Estatísticas de Carreira</h3>
+          <div class="profile-stats-grid">
+            <div class="profile-stat-box">
+              <span class="stat-number" id="stat-games-played">0</span>
+              <span class="stat-title">Partidas Jogadas</span>
+            </div>
+            <div class="profile-stat-box">
+              <span class="stat-number" id="stat-win-rate">0%</span>
+              <span class="stat-title">Taxa de Acerto</span>
+            </div>
+            <div class="profile-stat-box">
+              <span class="stat-number" id="stat-max-combo">x0</span>
+              <span class="stat-title">Maior Combo</span>
+            </div>
+            <div class="profile-stat-box">
+              <span class="stat-number" id="stat-total-coins">0</span>
+              <span class="stat-title">Moedas Coletadas</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. SETTINGS SCREEN -->
+      <section class="screen" id="screen-settings">
+        <div class="settings-wrap-box">
+          <h2 style="font-size:clamp(20px,2.2vw,28px); font-weight:900; margin-bottom:16px;">⚙️ CONFIGURAÇÕES</h2>
+          <div class="settings-list">
+            <div class="settings-item">
+              <div>
+                <h4 style="font-size:15px; font-weight:800;">Efeitos Sonoros (SFX)</h4>
+                <span style="font-size:12px; color:var(--text-muted);">Sons de clique, acerto e erro</span>
+              </div>
+              <div class="toggle-switch on" id="toggle-sfx">
+                <div class="toggle-knob"></div>
+              </div>
+            </div>
+
+            <div class="settings-item">
+              <div>
+                <h4 style="font-size:15px; font-weight:800;">Música de Fundo</h4>
+                <span style="font-size:12px; color:var(--text-muted);">Trilha sonora sintetizada</span>
+              </div>
+              <div class="toggle-switch on" id="toggle-music">
+                <div class="toggle-knob"></div>
+              </div>
+            </div>
+
+            <div class="settings-item">
+              <div>
+                <h4 style="font-size:15px; font-weight:800;">Vibração / Haptics</h4>
+                <span style="font-size:12px; color:var(--text-muted);">Resposta tátil nos botões</span>
+              </div>
+              <div class="toggle-switch on" id="toggle-haptics">
+                <div class="toggle-knob"></div>
+              </div>
+            </div>
+
+            <div class="settings-item">
+              <div>
+                <h4 style="font-size:15px; font-weight:800;">Apoiar o Projeto</h4>
+                <span style="font-size:12px; color:var(--text-muted);">Contribua com o desenvolvimento via Pix</span>
+              </div>
+              <button class="btn-support-pill" id="btn-settings-support">
+                <span class="heart-beat-icon">💖</span> Apoiar
+              </button>
+            </div>
+
+            <div class="settings-item">
+              <div>
+                <h4 style="font-size:15px; font-weight:800;">Guia de Itens & Regras</h4>
+                <span style="font-size:12px; color:var(--text-muted);">Explicações de power-ups, energia e baús</span>
+              </div>
+              <button class="btn-3d btn-primary" id="btn-settings-guide" style="padding: 6px 14px; font-size: 13px;">
+                📖 Abrir Guia
+              </button>
+            </div>
+
+            <div class="settings-item">
+              <div>
+                <h4 style="font-size:15px; font-weight:800;">Idioma</h4>
+                <span style="font-size:12px; color:var(--text-muted);">Português (Brasil)</span>
+              </div>
+              <span style="font-weight:bold; color:var(--primary-light);">PT-BR 🇧🇷</span>
+            </div>
+
+            <div style="margin-top:20px;">
+              <button class="btn-3d btn-danger btn-giant" id="btn-reset-data">
+                ⚠️ REDEFINIR PROGRESSO
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. GAME GUIDE & ITEMS ENCYCLOPEDIA SCREEN -->
+      <section class="screen" id="screen-guide">
+        <div class="guide-screen-wrap">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+            <h2 style="font-size:clamp(20px,2.2vw,28px); font-weight:900; color:#818CF8; display:flex; align-items:center; gap:8px;">
+              <span>📖</span> GUIA DE ITENS & REGRAS
+            </h2>
+            <button class="btn-3d btn-primary" onclick="window.ui.switchScreen('menu')" style="padding:6px 14px; font-size:13px;">
+              🏠 Voltar
+            </button>
+          </div>
+
+          <!-- Guide Category Tabs -->
+          <div class="guide-tabs">
+            <button class="guide-tab-btn active" data-guidetab="powerups">⚡ Power-ups</button>
+            <button class="guide-tab-btn" data-guidetab="resources">🪙 Recursos & Vidas</button>
+            <button class="guide-tab-btn" data-guidetab="chests">🎁 Baús</button>
+            <button class="guide-tab-btn" data-guidetab="modes">🎡 Modos de Jogo</button>
+          </div>
+
+          <!-- Dynamic Guide Content Grid -->
+          <div class="guide-content-grid" id="guide-content-area">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Centered Wrapper for Desktop / Full width mobile) -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <div class="nav-item active" data-screen="menu">
+          <span class="nav-icon">🏠</span>
+          <span>Início</span>
+        </div>
+        <div class="nav-item" data-screen="campaign">
+          <span class="nav-icon">🗺️</span>
+          <span>Campanha</span>
+        </div>
+        <div class="nav-item" data-screen="wheel">
+          <span class="nav-icon">🎡</span>
+          <span>Roleta</span>
+        </div>
+        <div class="nav-item" data-screen="shop">
+          <span class="nav-icon">🛒</span>
+          <span>Loja</span>
+        </div>
+        <div class="nav-item" data-screen="guide">
+          <span class="nav-icon">📖</span>
+          <span>Guia</span>
+        </div>
+        <div class="nav-item" data-screen="ranking">
+          <span class="nav-icon">🏆</span>
+          <span>Ranking</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==========================================================================
+         OVERLAY MODALS
+         ========================================================================== -->
+
+    <!-- LEVEL UP MODAL -->
+    <div class="modal-overlay" id="level-up-modal">
+      <div class="modal-dialog level-up-dialog">
+        <button class="modal-close-btn" id="btn-close-levelup">✕</button>
+        <div class="level-up-badge">🏆</div>
+        <h2 style="font-size:clamp(22px,3vw,30px); font-weight:900; color:#FDE68A;">SUBIU DE NÍVEL!</h2>
+        <div class="level-up-number" id="level-up-number-text">NÍVEL 2</div>
+        <p style="font-size:14px; color:#E2E8F0; margin: 10px 0 16px 0;">
+          Parabéns! Você desbloqueou novos desafios e recebeu <strong>🪙 +200 Moedas</strong> de recompensa!
+        </p>
+        <button class="btn-3d btn-warning btn-giant" onclick="window.ui.closeLevelUpModal()">
+          COLETAR RECOMPENSA
+        </button>
+      </div>
+    </div>
+
+    <!-- UNBOXING MODAL -->
+    <div class="modal-overlay" id="unboxing-modal">
+      <div class="modal-dialog unboxing-modal-dialog">
+        <div class="unboxing-rays"></div>
+        <h2 class="modal-title" style="color:#FBBF24;">ABRINDO BAÚ...</h2>
+        <div class="unboxing-chest-anim" id="unboxing-chest-anim">🎁</div>
+        <div class="loot-cards-container" id="loot-cards-container">
+          <!-- Populated on open -->
+        </div>
+        <button class="btn-3d btn-success btn-giant" id="btn-collect-loot" style="display:none; margin-top:14px;">
+          COLETAR TUDO
+        </button>
+      </div>
+    </div>
+
+    <!-- HINT MODAL -->
+    <div class="modal-overlay" id="hint-modal">
+      <div class="modal-dialog">
+        <button class="modal-close-btn" id="btn-close-hint">✕</button>
+        <div style="font-size:44px; margin-bottom:8px;">💡</div>
+        <h2 class="modal-title" style="color:#FBBF24;">DICA ESPECIAL</h2>
+        <p style="font-size:15px; color:#F1F5F9; line-height:1.5; margin-bottom:20px; text-align:center;" id="hint-modal-text">
+          Pense com atenção nas opções disponíveis!
+        </p>
+        <button class="btn-3d btn-primary btn-giant" onclick="window.ui.closeHintModal()">
+          ENTENDI
+        </button>
+      </div>
+    </div>
+
+    <!-- FIRST TIME TUTORIAL MODAL -->
+    <div class="modal-overlay" id="tutorial-modal">
+      <div class="modal-dialog">
+        <button class="modal-close-btn" id="btn-close-tutorial">✕</button>
+        <div style="font-size:48px; margin-bottom:6px;">🎓</div>
+        <h2 class="modal-title" style="color:#60A5FA;">BEM-VINDO AO QUIZ ARENA!</h2>
+        <div style="text-align:left; font-size:13px; color:#CBD5E1; display:flex; flex-direction:column; gap:10px; margin: 10px 0 18px 0;">
+          <div>🎡 <strong>Gire a Roleta</strong> para sortear temas com multiplicadores de bônus!</div>
+          <div>⏱️ <strong>Responda Rápido:</strong> Quanto mais rápido, mais pontos e combos você faz!</div>
+          <div>⚡ <strong>Power-ups:</strong> Use +10s, 50/50, Congelar e Dicas para vencer!</div>
+          <div>🗺️ <strong>Campanha & Baús:</strong> Conquiste 3 estrelas por fase e abra baús lendários!</div>
+        </div>
+        <button class="btn-3d btn-warning btn-giant" onclick="window.ui.closeTutorial()">
+          VAMOS JOGAR!
+        </button>
+      </div>
+    </div>
+
+    <!-- SUPPORT / DONATION MODAL (PIX COPIA E COLA) -->
+    <div class="modal-overlay" id="support-modal">
+      <div class="modal-dialog support-dialog">
+        <button class="modal-close-btn" id="btn-close-support">✕</button>
+        <div class="support-heart-hero">💖</div>
+        <h2 class="modal-title" style="color:#F472B6;">APOIAR O PROJETO</h2>
+        <p style="font-size:14px; color:#E2E8F0; line-height:1.4; margin-bottom:12px;">
+          Gostou do <strong>Quiz Arena</strong>? Seu apoio é fundamental para mantermos os servidores ativos e lançarmos novos modos, perguntas e avatares!
+        </p>
+
+        <div class="support-pix-card">
+          <div class="pix-recipient-row">
+            <span style="color:var(--text-muted);">Beneficiário:</span>
+            <strong style="color:#FFF;">MURILO SILVA - PIJ</strong>
+          </div>
+          <div class="pix-recipient-row">
+            <span style="color:var(--text-muted);">Chave Pix (E-mail):</span>
+            <strong style="color:#38BDF8;">olirumdev1@gmail.com</strong>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:4px;">
+              PIX COPIA E COLA:
+            </div>
+            <div class="pix-code-preview-box" id="pix-code-text">00020101021126420014br.gov.bcb.pix0120olirumdev1@gmail.com5204000053039865802BR5918MURILO SILVA - PIJ6008BRASILIA62070503***630432FF</div>
+          </div>
+        </div>
+
+        <button class="btn-copy-pix" id="btn-copy-pix-code">
+          📋 COPIAR PIX COPIA E COLA
+        </button>
+
+        <p style="font-size:11px; color:var(--text-muted); margin-top:10px;">
+          Abra o app do seu banco e escolha a opção <strong>Pix Copia e Cola</strong>.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Game Scripts -->
+  <script src="js/icons.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
